@@ -90,6 +90,10 @@ That's it. Edit `system.intent` to match your real architecture, and INTENT is e
 
 INTENT works for any team, but it shines when AI agents are generating code. Agents optimize locally and break boundaries silently — INTENT catches it before merge.
 
+<p align="center">
+  <img src="public/images/parallel-agents.png" alt="The problem with AI agents in parallel" width="720">
+</p>
+
 The governance loop is automatic:
 
 1. Agent generates code → opens PR
