@@ -1,6 +1,6 @@
 # INTENT User Guide
 
-Version 2.0 — Reference runtime (Node.js)
+Version 1.0 — Reference runtime (Node.js)
 
 ---
 
@@ -60,7 +60,7 @@ This compares `HEAD~1` to `HEAD`, maps each changed file to a domain, evaluates 
 Example output:
 
 ```
-▲ INTENT v2.0 • MyApp • scope: Identity (cli_override) • 4 files
+▲ INTENT v1.0 • MyApp • scope: Identity (cli_override) • 4 files
 
   🚨 1 BLOCKING VIOLATION
 

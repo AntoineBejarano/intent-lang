@@ -1,6 +1,6 @@
 {
   "name": "@intent/cli",
-  "version": "2.0.0",
+  "version": "1.0.0",
   "description": "The fence your AI agents can't jump — architectural governance for the agentic era",
   "type": "module",
   "bin": {

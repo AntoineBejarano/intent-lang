@@ -1,6 +1,6 @@
 # INTENT v2.0-core — Formal Model
 
-Version 2.0.0 — February 2026
+Version 1.0.0 — February 2026
 
 ---
 

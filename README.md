@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License"></a>
-  <a href="package.json"><img src="https://img.shields.io/badge/Version-2.0.0-green.svg" alt="Version 2.0.0"></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/Version-1.0.0-green.svg" alt="Version 1.0.0"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/Node.js-%3E%3D18-339933.svg" alt="Node >= 18"></a>
 </p>
 
@@ -43,7 +43,7 @@ domain Billing {
 Every diff is evaluated automatically. Cross-domain violations are blocked before merge — with clear messages and fix suggestions.
 
 ```
-▲ INTENT v2.0 • MyApp • scope: Identity (cli_override) • 4 files
+▲ INTENT v1.0 • MyApp • scope: Identity (cli_override) • 4 files
 
   🚨 1 BLOCKING VIOLATION
 

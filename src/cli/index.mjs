@@ -21,7 +21,7 @@ function brandedHelp() {
     "",
     LINE,
     "",
-    `${c.bold.cyan("\u25B2  INTENT")} ${c.bold.cyan("v2.0")}`,
+    `${c.bold.cyan("\u25B2  INTENT")} ${c.bold.cyan("v1.0")}`,
     `   ${c.dim("Architectural Governance for the Agentic Era")}`,
     "",
     LINE,
@@ -51,7 +51,7 @@ const program = new Command();
 
 program
   .name("intent")
-  .version("2.0.0", "-V, --version")
+  .version("1.0.0", "-V, --version")
   .option("--cwd <path>", "override repository root directory")
   .option("--no-color", "disable color output")
   .action(() => {
