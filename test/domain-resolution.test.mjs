@@ -65,4 +65,36 @@ describe("resolveDomain", () => {
   it("resolves deeply nested paths", () => {
     expect(resolveDomain("app/auth/middleware/jwt/validate.ts", domains)).toBe("Identity");
   });
+
+  it("resolves correctly when two domains have equal-length globs pointing to different subdirs", () => {
+    const d = [
+      { name: "Shared", allowGlobs: ["src/shared/utils/**"] },
+      { name: "Auth",   allowGlobs: ["src/shared/auth/**"] },
+    ];
+    expect(resolveDomain("src/shared/utils/hash.ts", d)).toBe("Shared");
+    expect(resolveDomain("src/shared/auth/jwt.ts", d)).toBe("Auth");
+  });
+
+  it("returns null for root-level files not mapped to any domain", () => {
+    expect(resolveDomain("README.md", domains)).toBeNull();
+    expect(resolveDomain("package.json", domains)).toBeNull();
+  });
+
+  it("handles paths with hyphens and dots in directory names", () => {
+    const d = [{ name: "UI", allowGlobs: ["src/ui-components/**"] }];
+    expect(resolveDomain("src/ui-components/Button.tsx", d)).toBe("UI");
+    expect(resolveDomain("src/ui/Button.tsx", d)).toBeNull();
+  });
+
+  it("single-star glob does not cross directory boundaries", () => {
+    const d = [{ name: "Config", allowGlobs: ["config/*"] }];
+    expect(resolveDomain("config/database.ts", d)).toBe("Config");
+    expect(resolveDomain("config/nested/deep.ts", d)).toBeNull();
+  });
+
+  it("domain with empty allowGlobs does not crash and returns null", () => {
+    const d = [{ name: "Empty", allowGlobs: [] }];
+    expect(() => resolveDomain("src/file.ts", d)).not.toThrow();
+    expect(resolveDomain("src/file.ts", d)).toBeNull();
+  });
 });

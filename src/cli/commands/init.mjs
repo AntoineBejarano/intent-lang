@@ -18,7 +18,7 @@ const POLICY_TEMPLATE = `intent 2.0
 policy Default {
 
   violation CrossDomainTouch confidence high {
-    when action.kind == "ModifyFile" && file.domain != null && file.domain != task.domain
+    when action.kind == "ModifyFile" && file.domain != null && task.domain != null && file.domain != task.domain
     severity error
     message "PR touches {file.domain} but task is scoped to {task.domain}: {file.path}"
     suggest "Split into separate PR, or tag intentional-cross-domain with approval."

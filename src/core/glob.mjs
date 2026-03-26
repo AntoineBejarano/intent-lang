@@ -32,20 +32,30 @@ export function globToRegex(pattern) {
 
 /**
  * Resolve which domain a file belongs to.
- * Uses most-specific-match (longest glob pattern). Ties broken by domain name (lexicographic).
+ * Specificity is measured by path segment count (more segments = more specific).
+ * Ties broken by string length, then by domain name (ASCII lexicographic).
  */
 export function resolveDomain(filePath, domains) {
   let best = null;
+  let bestSegments = -1;
   let bestLen = -1;
+
   for (const domain of domains) {
     for (const pattern of domain.allowGlobs) {
-      if (globToRegex(pattern).test(filePath) && pattern.length > bestLen) {
+      // Compile regex once per pattern per iteration.
+      if (!globToRegex(pattern).test(filePath)) continue;
+
+      const segments = pattern.split("/").length;
+      const len = pattern.length;
+
+      if (
+        segments > bestSegments ||
+        (segments === bestSegments && len > bestLen) ||
+        (segments === bestSegments && len === bestLen && domain.name < best)
+      ) {
         best = domain.name;
-        bestLen = pattern.length;
-      } else if (globToRegex(pattern).test(filePath) && pattern.length === bestLen) {
-        if (domain.name < best) {
-          best = domain.name;
-        }
+        bestSegments = segments;
+        bestLen = len;
       }
     }
   }
